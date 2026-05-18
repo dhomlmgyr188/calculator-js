@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجارب جافا سكربت</title>
+    <style>
+        *,
+        ::before,
+        ::after {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 16px;
+            color: black;
+            background-color: aliceblue;
+            line-height: 1.6;
+        }
+
+        .calculator {
+            padding: 32px;
+            display: flex;
+            gap: 32px;
+            flex-direction: column;
+            background: rgb(161, 161, 161);
+            border-radius: 8px;
+            box-shadow: inset 0px 0px 5px 1px black,
+                0px 0px 5px 1px gray;
+        }
+
+        .display-equal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            outline: none;
+            border: 2px solid gray;
+            width: 100%;
+            height: 90px;
+            padding: 0 16px;
+            overflow: hidden;
+            font-size: 32px;
+        }
+
+        input:disabled {
+            background-color: white;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .btn-calc {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+            width: 100%;
+            font-size: 32px;
+            outline: none;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            color: black;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+
+
+        .btn-calc:active {
+            color: white;
+            background-color: inherit;
+        }
+
+        .btn-calc:focus {
+            border: 1px solid black;
+        }
+
+        .equal {
+            grid-row: span 2;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="calculator">
+        <input type="text" class="display-equal" placeholder="0" disabled>
+        <div class="buttons">
+            <button type="button" class="btn-calc delete-ac" value="AC">AC</button>
+            <button type="button" class="btn-calc delete" value="DEL">DEL</button>
+            <button type="button" class="btn-calc division" value="÷">÷</button>
+            <button type="button" class="btn-calc multiplication" value="×">×</button>
+            <button type="button" class="btn-calc minus" value="-">-</button>
+            <button type="button" class="btn-calc seven" value="7">7</button>
+            <button type="button" class="btn-calc eight" value="8">8</button>
+            <button type="button" class="btn-calc nine" value="9">9</button>
+            <button type="button" class="btn-calc plus" value="+">+</button>
+            <button type="button" class="btn-calc four" value="4">4</button>
+            <button type="button" class="btn-calc five" value="5">5</button>
+            <button type="button" class="btn-calc six" value="6">6</button>
+            <button type="button" class="btn-calc equal" value="=">=</button>
+            <button type="button" class="btn-calc one" value="1">1</button>
+            <button type="button" class="btn-calc two" value="2">2</button>
+            <button type="button" class="btn-calc three" value="3">3</button>
+            <button type="button" class="btn-calc zero" value="0">0</button>
+            <button type="button" class="btn-calc dot" value=".">.</button>
+        </div>
+    </div>
+
+    <script>
+        const displayInput = document.querySelector(".display-equal");
+        const buttons = document.querySelectorAll(".btn-calc");
+
+        buttons.forEach((button) => {
+            button.addEventListener("click", () => {
+                const value = button.value;
+
+                if (value === "AC") {
+                    displayInput.value = "";
+                }
+
+                else if (value === "DEL") {
+                    displayInput.value = displayInput.value.slice(0, -1);
+                }
+
+                else if (value === "=") {
+                    displayInput.value = eval(
+                        displayInput.value
+                            .replace("×", "*")
+                            .replace("÷", "/")
+                    );
+                }
+
+                else {
+                    displayInput.value += value;
+                }
+            })
+        });
+    </script>
+</body>
+
+</html>
