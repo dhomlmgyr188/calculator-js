@@ -109,3 +109,17 @@ input:disabled {
 .e-btn:focus {
     border: 1px solid black;
 }
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.equal {
+    grid-row: span 2;
+}
+
+.zero {
+    grid-column: span 2;
+}
